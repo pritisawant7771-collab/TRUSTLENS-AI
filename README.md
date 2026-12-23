@@ -1,54 +1,161 @@
-# TRUSTLENS AI — Evidence-first opportunity review
+# TRUSTLENS AI
+### Evidence-First Opportunity Review Platform
 
-**Prepared for:** Priti Santosg Sawant  
-**College:** K. K. Wagh Engineering Education and Research
+**A transparent decision-support tool for reviewing jobs, internships, scholarships and competitions.**
 
-TRUSTLENS AI is a prototype that helps a student review a job, internship, scholarship or competition opportunity. It extracts basic fields, flags selected text patterns, and creates an evidence ledger that clearly marks user-supplied URLs as **UNVERIFIED**.
+---
 
-## Important scope
-This is a transparent decision-support prototype, not a definitive scam detector. It does not crawl or authenticate external websites. A missing signal is not proof that an opportunity is safe; missing evidence is labelled UNKNOWN.
+## About the Project
 
-## Run locally
-1. Install Python 3.10 or newer.
-2. Open a terminal in this project folder.
-3. Create and activate a virtual environment:
-   - Windows: `py -m venv .venv` then `.venv\\Scripts\\activate`
-   - macOS/Linux: `python3 -m venv .venv` then `source .venv/bin/activate`
-4. Install packages: `pip install -r requirements.txt`
-5. Start: `uvicorn app.main:app --reload`
-6. Open `http://127.0.0.1:8000`
+TRUSTLENS AI is a web-based prototype designed to help students review opportunities using structured information and evidence-based signals.
 
-Health check: `http://127.0.0.1:8000/health`
+It extracts important opportunity details, identifies selected text patterns and organizes available information into an evidence ledger.
 
-## API
-`POST /api/review`
+Its primary goal is to encourage informed decisions through transparency, evidence tracking and clear uncertainty labels.
+
+## Key Features
+
+- **Opportunity Review:** Review job, internship, scholarship and competition information.
+- **Information Extraction:** Extract basic fields such as organization, role and deadline.
+- **Evidence Comparison:** Compare available details and identify supported, conflicting and unknown information.
+- **Transparent Reporting:** Present findings in a structured review report.
+- **Uncertainty Labels:** Clearly distinguish verified information from unverified or missing evidence.
+- **Student-focused Interface:** Simple dashboard and review workflow.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend | Python, FastAPI |
+| Frontend | HTML, CSS, JavaScript |
+| Testing | Pytest |
+| API | REST API |
+
+## Project Architecture
+
+```text
+TRUSTLENS-AI/
+│
+├── app/
+│   └── main.py
+│
+├── docs/
+│   ├── architecture.md
+│   └── demo_script.md
+│
+├── tests/
+│   └── test_review.py
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+└── env.example
+```
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or newer
+- pip
+- Git
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/pritisawant7771-collab/TRUSTLENS-AI.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd TRUSTLENS-AI
+```
+
+3. Create a virtual environment:
+
+```bash
+py -m venv .venv
+```
+
+4. Activate the environment on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+5. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+6. Start the application:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+7. Open in your browser:
+
+`http://127.0.0.1:8000`
+
+### API Documentation
+
+When the application is running, visit:
+
+`http://127.0.0.1:8000/docs`
+
+## API Endpoint
+
+**POST** `/api/review`
+
+The review endpoint accepts opportunity information and returns a structured analysis.
+
+Example input:
+
 ```json
 {
   "url": "https://example.org/opportunity",
-  "content": "Company: Example Org\\nRole: Data Intern\\nDeadline: 30 December 2026",
+  "content": "Company: Example Org\nRole: Data Intern\nDeadline: 30 December 2026",
   "sources": ["https://example.org/careers"]
 }
 ```
 
-## Project structure
-- `app/main.py` — FastAPI application, UI, extraction and review pipeline
-- `tests/test_review.py` — API and analysis tests
-- `docs/architecture.md` — architecture and design choices
-- `docs/demo_script.md` — suggested truthful demo sequence
+## Testing
 
-## Test
-Run `pytest -q`.
+Run the test suite:
 
-## Current limitations
-- The URL field is stored as context only; the app does not fetch it.
-- Source URLs are not authenticated and remain UNVERIFIED.
-- Text matching is rule-based, not a trained machine-learning model.
-- Priority is a review-priority label, not a probability or fraud score.
+```bash
+pytest -q
+```
+
+## Important Limitations
+
+- This is a prototype, not a definitive scam detector.
+- The current implementation uses rule-based text matching, not a trained machine-learning model.
+- User-supplied URLs are not authenticated.
+- Missing evidence is labelled UNKNOWN and must not be interpreted as proof of safety.
+- Review priority is not a fraud probability or risk percentage.
 - No personal data is saved to a database in this MVP.
 
-## Suggested next development steps
-1. Add a safe, allow-listed public-source retrieval service with timeouts and SSRF protections.
-2. Add source provenance (publisher, retrieval time, page title, content hash).
-3. Add an optional LLM adapter that must cite retrieved evidence and return UNKNOWN when evidence is absent.
-4. Add human feedback, regression tests and a documented evaluation dataset.
-5. Add deployment only after security and privacy review.
+## Future Improvements
+
+- Safe public-source retrieval with strong SSRF protections.
+- Source provenance and evidence history.
+- Optional evidence-grounded LLM integration.
+- Human feedback and evaluation datasets.
+- Improved testing, privacy and security.
+- Deployment after security review.
+
+## Project Information
+
+**Project:** TRUSTLENS AI  
+**Prepared by:** Priti Santosg Sawant  
+**Institution:** K. K. Wagh Engineering Education and Research
+
+---
+
+*TRUSTLENS AI — Making opportunity reviews more transparent, evidence-based and understandable.*
