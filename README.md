@@ -189,3 +189,8 @@ AI assistance was used for planning, code suggestions, debugging and documentati
 ---
 
 **TRUSTLENS AI — Evidence over assumptions.**
+## Application Preview
+
+### TRUSTLENS AI Dashboard
+
+![TRUSTLENS AI Dashboard](screenshots/TRUSTLENS_Full_Dashboard.jpeg)
