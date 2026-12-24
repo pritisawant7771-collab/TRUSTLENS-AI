@@ -193,4 +193,16 @@ AI assistance was used for planning, code suggestions, debugging and documentati
 
 ### TRUSTLENS AI Dashboard
 
-![TRUSTLENS AI Dashboard](screenshots/TRUSTLENS_Full_Dashboard.jpeg)
+![TRUSTLENS AI Dashboard](screenshots/TRUSTLENS_Full_Dashboard.jpeg)             ## Review Report Screenshots
+
+### Part 1 – Opportunity Review
+![Review Part 1](screenshots/TRUSTLENS_Review_Part1.png)
+
+### Part 2 – Evidence Quality
+![Review Part 2](screenshots/TRUSTLENS_Review_Part2.png)
+
+### Part 3 – Evidence Ledger
+![Review Part 3](screenshots/TRUSTLENS_Review_Part3.png)
+
+### Part 4 – Five-Agent Workflow
+![Five Agent Workflow](screenshots/TRUSTLENS_Review_Part4_Agents.png)          
