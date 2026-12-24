@@ -1,26 +1,57 @@
 # TRUSTLENS AI
 ### Evidence-First Opportunity Review Platform
 
-**A transparent decision-support tool for reviewing jobs, internships, scholarships and competitions.**
+**Built by:** Priti Santosh Sawant  
+**Institution:** K. K. Wagh Engineering Education and Research
 
----
+TRUSTLENS AI is an evidence-first opportunity review prototype designed to help students examine job, internship, scholarship and competition opportunities.
 
-## About the Project
+It extracts key opportunity details, attempts to retrieve user-provided public source URLs, compares available information, identifies inconsistencies and generates transparent evidence reports.
 
-TRUSTLENS AI is a web-based prototype designed to help students review opportunities using structured information and evidence-based signals.
-
-It extracts important opportunity details, identifies selected text patterns and organizes available information into an evidence ledger.
-
-Its primary goal is to encourage informed decisions through transparency, evidence tracking and clear uncertainty labels.
+> Evidence over assumptions. Missing evidence is UNKNOWN, not proof of fraud.
 
 ## Key Features
 
-- **Opportunity Review:** Review job, internship, scholarship and competition information.
-- **Information Extraction:** Extract basic fields such as organization, role and deadline.
-- **Evidence Comparison:** Compare available details and identify supported, conflicting and unknown information.
-- **Transparent Reporting:** Present findings in a structured review report.
-- **Uncertainty Labels:** Clearly distinguish verified information from unverified or missing evidence.
-- **Student-focused Interface:** Simple dashboard and review workflow.
+### 1. Opportunity Information Extraction
+Extracts:
+- Organization name
+- Role or opportunity
+- Deadline
+- Stipend
+- Contact information
+
+### 2. Evidence Review
+- Accepts opportunity and supporting source URLs.
+- Attempts public-source retrieval.
+- Records source retrieval status.
+- Separates fetched information from authenticated information.
+
+### 3. Evidence Classification
+
+| Status | Meaning |
+|---|---|
+| SUPPORTED | Available comparison information matches |
+| CONFLICTING | Available comparison information differs |
+| UNKNOWN | Insufficient information |
+| FETCHED_UNVERIFIED | Page fetched, but authenticity is not established |
+| INSUFFICIENT_EVIDENCE | Retrieved information is insufficient |
+
+### 4. Five-Agent Modular Workflow
+
+1. **IntakeAgent** – Normalizes submitted information.
+2. **ExtractionAgent** – Extracts important opportunity fields.
+3. **EvidenceAgent** – Summarizes evidence and unknown entries.
+4. **ComparisonAgent** – Summarizes detected conflicts.
+5. **ReportAgent** – Generates structured review reports.
+
+These are modular, rule-based workflow components, not fully autonomous LLM agents.
+
+### 5. Dashboard
+- Opportunity review dashboard.
+- Evidence summary.
+- Conflict detection.
+- Agent workflow status.
+- Review history using browser localStorage.
 
 ## Technology Stack
 
@@ -28,134 +59,133 @@ Its primary goal is to encourage informed decisions through transparency, eviden
 |---|---|
 | Backend | Python, FastAPI |
 | Frontend | HTML, CSS, JavaScript |
-| Testing | Pytest |
-| API | REST API |
+| Validation | Pydantic |
+| Source Retrieval | Python HTTP client |
+| Local History | Browser localStorage |
 
-## Project Architecture
+## Project Structure
 
 ```text
-TRUSTLENS-AI/
+TRUSTLENS_AI_Project/
 │
 ├── app/
-│   └── main.py
+│   ├── main.py
+│   ├── agents.py
+│   ├── source_verifier.py
+│   ├── test_conflict.py
+│   └── test_source.py
 │
 ├── docs/
-│   ├── architecture.md
-│   └── demo_script.md
-│
 ├── tests/
-│   └── test_review.py
-│
-├── README.md
-├── requirements.txt
+├── .env.example
 ├── .gitignore
-└── env.example
+├── README.md
+└── requirements.txt
 ```
 
-## Getting Started
+## Run Locally
 
-### Prerequisites
+**Prerequisites:** Python 3.10 or newer.
 
-- Python 3.10 or newer
-- pip
-- Git
-
-### Installation
-
-1. Clone the repository:
+1. Create a virtual environment:
 
 ```bash
-git clone https://github.com/pritisawant7771-collab/TRUSTLENS-AI.git
+python -m venv .venv
 ```
 
-2. Navigate to the project directory:
+2. Activate on Windows:
 
-```bash
-cd TRUSTLENS-AI
-```
-
-3. Create a virtual environment:
-
-```bash
-py -m venv .venv
-```
-
-4. Activate the environment on Windows:
-
-```bash
+```powershell
 .venv\Scripts\activate
 ```
 
-5. Install dependencies:
+3. Install dependencies:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-6. Start the application:
+4. Start the application:
 
 ```bash
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
-7. Open in your browser:
+5. Open:
 
-`http://127.0.0.1:8000`
+```text
+http://127.0.0.1:8000
+```
 
-### API Documentation
+## API Endpoints
 
-When the application is running, visit:
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/review` | Opportunity review |
+| POST | `/api/agentic-review` | Review with five-agent workflow |
+| GET | `/test-comparison` | Sample comparison scenarios |
+| GET | `/health` | Application health check |
 
-`http://127.0.0.1:8000/docs`
+Interactive API documentation:
 
-## API Endpoint
-
-**POST** `/api/review`
-
-The review endpoint accepts opportunity information and returns a structured analysis.
-
-Example input:
-
-```json
-{
-  "url": "https://example.org/opportunity",
-  "content": "Company: Example Org\nRole: Data Intern\nDeadline: 30 December 2026",
-  "sources": ["https://example.org/careers"]
-}
+```text
+http://127.0.0.1:8000/docs
 ```
 
 ## Testing
 
-Run the test suite:
+Compile the application:
 
 ```bash
-pytest -q
+python -m py_compile app/main.py app/agents.py
 ```
 
-## Important Limitations
+Manual API testing has been performed through FastAPI Swagger UI.
 
-- This is a prototype, not a definitive scam detector.
-- The current implementation uses rule-based text matching, not a trained machine-learning model.
-- User-supplied URLs are not authenticated.
-- Missing evidence is labelled UNKNOWN and must not be interpreted as proof of safety.
-- Review priority is not a fraud probability or risk percentage.
-- No personal data is saved to a database in this MVP.
+The sample comparison endpoint demonstrates SUPPORTED, CONFLICTING and UNKNOWN scenarios.
 
-## Future Improvements
+## Current Limitations
 
-- Safe public-source retrieval with strong SSRF protections.
-- Source provenance and evidence history.
-- Optional evidence-grounded LLM integration.
-- Human feedback and evaluation datasets.
-- Improved testing, privacy and security.
-- Deployment after security review.
+- Source retrieval does not independently authenticate an organization or publisher.
+- A matching domain does not prove website ownership.
+- Text extraction and comparison are rule-based.
+- No trained ML fraud-detection model is included.
+- The five agents are modular workflow components, not fully autonomous AI agents.
+- Review priority is not a fraud probability or verdict.
+- Review history uses browser localStorage, not a central database.
+- Public production deployment has not yet been established.
 
-## Project Information
+## Future Roadmap
 
-**Project:** TRUSTLENS AI  
-**Prepared by:** Priti Santosg Sawant  
-**Institution:** K. K. Wagh Engineering Education and Research
+1. Improve secure public-source retrieval and URL validation.
+2. Add source provenance and retrieval timestamps.
+3. Improve independent source verification.
+4. Explore evidence-grounded LLM integration.
+5. Add human feedback and an evaluation dataset.
+6. Improve automated testing and deployment security.
+
+## Privacy and Responsible Use
+
+TRUSTLENS AI is a decision-support prototype, not a definitive fraud detector.
+
+Users should independently confirm important information through trusted official channels.
+
+## Builder Profile
+
+**Priti Santosh Sawant**
+
+K. K. Wagh Engineering Education and Research
+
+GitHub Profile:  
+https://github.com/pritisawant7771-collab
+
+Project Repository:  
+https://github.com/pritisawant7771-collab/TRUSTLENS-AI
+
+## AI Assistance Disclosure
+
+AI assistance was used for planning, code suggestions, debugging and documentation. Generated suggestions were reviewed and the application was manually tested during development.
 
 ---
 
-*TRUSTLENS AI — Making opportunity reviews more transparent, evidence-based and understandable.*
+**TRUSTLENS AI — Evidence over assumptions.**
